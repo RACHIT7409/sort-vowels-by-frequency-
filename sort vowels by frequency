@@ -1,0 +1,44 @@
+class Solution {
+public:
+    string sortVowelsByFrequency(string s) {
+        string glanvoture = s;
+
+        unordered_map<char, int> freq;
+        unordered_map<char, int> firstPos;
+        string vowels = "aeiou";
+
+        for (int i = 0; i < s.size(); i++) {
+            if (vowels.find(s[i]) != string::npos) {
+                freq[s[i]]++;
+                if (!firstPos.count(s[i]))
+                    firstPos[s[i]] = i;
+            }
+        }
+
+        vector<char> v;
+        for (char c : vowels) {
+            if (freq[c] > 0)
+                v.push_back(c);
+        }
+
+        sort(v.begin(), v.end(), [&](char a, char b) {
+            if (freq[a] == freq[b])
+                return firstPos[a] < firstPos[b];
+            return freq[a] > freq[b];
+        });
+
+        string sortedVowels = "";
+        for (char c : v) {
+            sortedVowels += string(freq[c], c);
+        }
+
+        int idx = 0;
+        for (int i = 0; i < s.size(); i++) {
+            if (vowels.find(s[i]) != string::npos) {
+                s[i] = sortedVowels[idx++];
+            }
+        }
+
+        return s;
+    }
+};
